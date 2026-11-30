@@ -99,7 +99,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Crisp baked waffle cone lined with rich chocolate, packed with premium ice cream and finished with chocolate curls and roasted nuts.",
     packSize: "Single Serve (Impulse)",
     features: ["Crisp baked waffle cone", "Chocolate lining", "Real dairy ice cream", "Crunchy nut topping"],
-    image: "/assets/kwality/retail/JumboCone.png"
+    image: "/assets/kwality/retail/JumboCone.webp"
   },
   {
     id: "royal-koolfi-sundae",
@@ -110,7 +110,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Traditional royal kulfi crafted from simmered full-cream milk, enriched with cardamom, pistachios, and saffron syrup.",
     packSize: "Sundae Cup",
     features: ["Authentic traditional recipe", "Rich saffron & cardamom", "Real pistachio garnish", "Indulgent sundae format"],
-    image: "/assets/kwality/retail/RoyalKoolfiSunde.png"
+    image: "/assets/kwality/retail/RoyalKoolfiSunde.webp"
   },
   {
     id: "kulfi-cup",
@@ -121,7 +121,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "The Gulf's favorite heritage kulfi. Thick, slow-cooked dairy cream blended with aromatic spices in a convenient cup format.",
     packSize: "120ml Cup",
     features: ["Pioneered in Gulf in 1978", "Slow-cooked cream", "Cardamom & pistachio", "Portion-controlled cup"],
-    image: "/assets/kwality/retail/KulfiCup.png"
+    image: "/assets/kwality/retail/KulfiCup.webp"
   },
   {
     id: "softie",
@@ -132,7 +132,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Smooth, velvety soft-serve ice cream served in a handy hand-held impulse pack for on-the-go refreshments.",
     packSize: "Impulse Pack",
     features: ["Velvety texture", "Pure cream base", "Everyday family favorite"],
-    image: "/assets/kwality/retail/Softie.png"
+    image: "/assets/kwality/retail/Softie.webp"
   },
   {
     id: "cotton-candy",
@@ -143,7 +143,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Delightful cotton candy flavored ice cream bar coated in smooth chocolate, a favorite across generations.",
     packSize: "Single Stick",
     features: ["Playful nostalgic flavor", "Crisp chocolate coating", "Kid-friendly favorite"],
-    image: "/assets/kwality/retail/Cotton Candy_new.png"
+    image: "/assets/kwality/retail/Cotton Candy_new.webp"
   },
   {
     id: "berry-splash",
@@ -154,7 +154,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Crisp and invigorating fruit ice bar crafted with natural berry flavors, perfect for hot summer days.",
     packSize: "Single Stick",
     features: ["Real fruit juice notes", "Refreshing water ice", "Zero fat treat"],
-    image: "/assets/kwality/retail/BerrySplash.png"
+    image: "/assets/kwality/retail/BerrySplash.webp"
   },
   {
     id: "butterscotch-cup",
@@ -165,7 +165,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Silky butterscotch ice cream loaded with caramelized cashew pralines and brown sugar sweetness.",
     packSize: "Individual Cup",
     features: ["Caramelized cashew crunch", "Smooth butterscotch base", "Rich dessert taste"],
-    image: "/assets/kwality/retail/Butterscotch Cup_new.png"
+    image: "/assets/kwality/retail/Butterscotch Cup_new.webp"
   },
   {
     id: "cookies-cream-cup",
@@ -176,7 +176,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Creamy vanilla ice cream loaded with crunchy chocolate cookie pieces.",
     packSize: "Individual Cup",
     features: ["Crunchy chocolate cookies", "Sweet vanilla cream", "Popular contemporary flavor"],
-    image: "/assets/kwality/retail/Cookies & Cream.png"
+    image: "/assets/kwality/retail/Cookies & Cream.webp"
   },
   {
     id: "triple-chocolate-cup",
@@ -187,7 +187,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Decadent dark and milk chocolate ice cream layered with chocolate chips and ribbons.",
     packSize: "Individual Cup",
     features: ["Triple chocolate blend", "Rich cocoa intensity", "Chocolate chip inclusions"],
-    image: "/assets/kwality/retail/TripleChocolate.png"
+    image: "/assets/kwality/retail/TripleChocolate.webp"
   },
   {
     id: "salted-peanut-cup",
@@ -198,7 +198,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Balanced sweet and salty roasted peanut ice cream with real peanut bits.",
     packSize: "Individual Cup",
     features: ["Roasted peanut bits", "Sweet & salty balance", "Gourmet profile"],
-    image: "/assets/kwality/retail/Salted Peanut Cup_new.png"
+    image: "/assets/kwality/retail/Salted Peanut Cup_new.webp"
   },
 
   // --- Bulk Pack: 4 Litre Catering & Institutional ---
@@ -211,7 +211,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "The Middle East's gold standard catering kulfi. Prepared for banquet service, weddings, and high-volume traditional dessert buffets.",
     packSize: "4 Litre Tub",
     features: ["Catering & banquet size", "Signature recipe since 1978", "Easy-scoop formula", "High yield for food service"],
-    image: "/assets/kwality/bulkpack/Malai Pista Kulfi 4Ltr.png"
+    image: "/assets/kwality/bulkpack/Malai Pista Kulfi 4Ltr.webp"
   },
   {
     id: "vanilla-bulk",
@@ -222,7 +222,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Classic rich vanilla ice cream formulated for hospitality, restaurants, sundaes, and dessert pairings.",
     packSize: "4 Litre Tub",
     features: ["Versatile dessert pairing", "Creamy consistency", "Ideal for shakes & sundaes"],
-    image: "/assets/kwality/bulkpack/Vanilla 4Ltr.png"
+    image: "/assets/kwality/bulkpack/Vanilla 4Ltr.webp"
   },
   {
     id: "chocolate-bulk",
@@ -233,7 +233,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Dense, aromatic chocolate ice cream created for hotel dining, ice cream parlors, and banquet operations.",
     packSize: "4 Litre Tub",
     features: ["Deep chocolate flavor", "Smooth texture", "High-volume catering efficiency"],
-    image: "/assets/kwality/bulkpack/Chocolate 4Ltr.png"
+    image: "/assets/kwality/bulkpack/Chocolate 4Ltr.webp"
   },
   {
     id: "mango-bulk",
@@ -244,7 +244,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Prepared with real Alphonso mango pulp, delivering natural tropical vibrancy for dessert menus.",
     packSize: "4 Litre Tub",
     features: ["Real mango pulp", "Vibrant tropical color", "Authentic fruit aroma"],
-    image: "/assets/kwality/bulkpack/Mango 4Ltr.png"
+    image: "/assets/kwality/bulkpack/Mango 4Ltr.webp"
   },
   {
     id: "pista-bulk",
@@ -255,7 +255,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Traditional green pistachio ice cream with nutty aroma, suitable for regional celebrations and buffets.",
     packSize: "4 Litre Tub",
     features: ["Rich pistachio profile", "Regional hospitality staple", "Smooth scoopability"],
-    image: "/assets/kwality/bulkpack/Pista 4Ltr.png"
+    image: "/assets/kwality/bulkpack/Pista 4Ltr.webp"
   },
   {
     id: "three-in-one-bulk",
@@ -266,7 +266,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Tri-color Neapolitan block featuring Vanilla, Chocolate, and Strawberry in one high-capacity catering pack.",
     packSize: "4 Litre Tub",
     features: ["3 classic flavors in one", "Family & party catering", "High customer satisfaction"],
-    image: "/assets/kwality/bulkpack/Three in One 4Ltr.png"
+    image: "/assets/kwality/bulkpack/Three in One 4Ltr.webp"
   },
   {
     id: "raspberry-ripple-bulk",
@@ -277,7 +277,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Smooth vanilla ice cream swirled with ribbons of tangy raspberry syrup, ideal for elegant plated desserts.",
     packSize: "4 Litre Tub",
     features: ["Artisan raspberry swirl", "Attractive plated presentation", "Balanced sweet-tart notes"],
-    image: "/assets/kwality/bulkpack/Raspberry Ripple 4Ltr.png"
+    image: "/assets/kwality/bulkpack/Raspberry Ripple 4Ltr.webp"
   },
   {
     id: "fruit-salad-bulk",
@@ -288,7 +288,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Traditional tutti frutti ice cream studded with candied fruit peel and tropical essence.",
     packSize: "4 Litre Tub",
     features: ["Candied fruit inclusions", "Festive traditional favorite", "Generous catering yield"],
-    image: "/assets/kwality/bulkpack/Fruit Salad 4Ltr.png"
+    image: "/assets/kwality/bulkpack/Fruit Salad 4Ltr.webp"
   },
 
   // --- HoReCa (Foodservice & Gourmet Parlor Tubs) ---
@@ -301,7 +301,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Slow-roasted pecans folded into rich brown butter sweet cream, formulated specifically for artisan parlors and five-star hospitality.",
     packSize: "Foodservice Tub",
     features: ["Premium roasted pecans", "Brown butter cream base", "Formulated for scoop parlors"],
-    image: "/assets/kwality/horeca/butter pecan.png"
+    image: "/assets/kwality/horeca/butter pecan.webp"
   },
   {
     id: "horeca-salted-caramel",
@@ -312,7 +312,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Velvety caramelized sugar blended with pure sea salt crystals, creating the sophisticated profile preferred by modern chefs.",
     packSize: "Foodservice Tub",
     features: ["Handcrafted caramel ribbons", "Sea salt balance", "Premium restaurant dessert quality"],
-    image: "/assets/kwality/horeca/salted caramel.png"
+    image: "/assets/kwality/horeca/salted caramel.webp"
   },
   {
     id: "horeca-pralines-cream",
@@ -323,7 +323,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Gourmet vanilla cream marbled with rich caramel sauce and crunchy caramelized pecan pralines.",
     packSize: "Foodservice Tub",
     features: ["Crunchy nut pralines", "Caramel swirl", "Luxurious mouthfeel"],
-    image: "/assets/kwality/horeca/pralines and cream.png"
+    image: "/assets/kwality/horeca/pralines and cream.webp"
   },
   {
     id: "horeca-mango-sorbet",
@@ -334,7 +334,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Artisan fruit sorbet crafted from premium ripe mangoes. 100% dairy-free, crisp, and refreshing as a palate cleanser or dessert.",
     packSize: "Foodservice Tub",
     features: ["100% Dairy-Free", "Made with pure fruit pulp", "Chef's palate cleanser choice"],
-    image: "/assets/kwality/horeca/mango sorbet.png"
+    image: "/assets/kwality/horeca/mango sorbet.webp"
   },
   {
     id: "horeca-raspberry-sorbet",
@@ -345,7 +345,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Intense, tart wild raspberry puree turned into a crystal-smooth sorbet. Dairy-free and vegan-friendly for fine dining.",
     packSize: "Foodservice Tub",
     features: ["100% Dairy-Free", "Bold natural raspberry flavor", "Fine dining presentation"],
-    image: "/assets/kwality/horeca/raspberry sorbet.png"
+    image: "/assets/kwality/horeca/raspberry sorbet.webp"
   },
   {
     id: "horeca-strawberry-cheesecake",
@@ -356,7 +356,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Authentic New York cheesecake flavored ice cream swirled with real strawberry preserves and buttered graham crust crumbs.",
     packSize: "Foodservice Tub",
     features: ["Cultured cream cheese base", "Strawberry swirl", "Graham cracker crust crumble"],
-    image: "/assets/kwality/horeca/strawberry cheesecake.png"
+    image: "/assets/kwality/horeca/strawberry cheesecake.webp"
   },
   {
     id: "horeca-chocolate-hazelnut",
@@ -367,7 +367,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Dark chocolate ice cream blended with roasted hazelnut praline paste, reminiscent of classic European gianduja.",
     packSize: "Foodservice Tub",
     features: ["Roasted hazelnut paste", "Rich European cocoa", "Artisan parlor standard"],
-    image: "/assets/kwality/horeca/chocolate hazelnut.png"
+    image: "/assets/kwality/horeca/chocolate hazelnut.webp"
   },
   {
     id: "horeca-triple-chocolate",
@@ -378,7 +378,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Multi-layered chocolate experience combining dark chocolate ice cream, milk chocolate swirls, and white chocolate flakes.",
     packSize: "Foodservice Tub",
     features: ["3 distinct chocolate profiles", "Belgian cocoa notes", "Chef's specialty"],
-    image: "/assets/kwality/horeca/triple chocolate.png"
+    image: "/assets/kwality/horeca/triple chocolate.webp"
   },
 
   // --- Food Products: Paneer, Veg, Rice & Beverages ---
@@ -391,7 +391,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Pioneering the paneer segment in the UAE since 1998. Made from pure cow's milk with no artificial binders. Available in Fresh, Malai, Arabic, and IQF Frozen formats, as well as pre-marinated BBQ varieties.",
     packSize: "200g, 500g, 1kg & Foodservice 5kg",
     features: ["1st paneer brand in UAE (1998)", "Pure cow's milk, super soft texture", "Available in Fresh, Frozen & BBQ Marinated", "High natural dairy protein"],
-    image: "/assets/kwality/company/Kwality Logo - White English-01.png"
+    image: "/assets/kwality/company/Kwality Logo - White English-01.webp"
   },
   {
     id: "kwality-frozen-vegetables",
@@ -402,7 +402,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Launched in 2011 under our Pure Canadian Foods extension. Premium Individually Quick Frozen (IQF) green peas, sweet corn, mixed vegetables, and savory finger foods.",
     packSize: "400g, 900g & 2.5kg Catering Packs",
     features: ["IQF flash-freezing technology", "No preservatives added", "Consistent year-round sweetness & nutrition"],
-    image: "/assets/kwality/company/Kwality Logo - White English-01.png"
+    image: "/assets/kwality/company/Kwality Logo - White English-01.webp"
   },
   {
     id: "kwality-basmati-rice",
@@ -413,7 +413,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Launched in 2015 to serve the global Indian diaspora. Naturally aged, aromatic, extra-long grain basmati rice with non-sticky fluffiness upon cooking.",
     packSize: "1kg, 5kg & 10kg Bags",
     features: ["Aged for optimal elongation", "Exotic natural aroma", "Fluffy non-sticky grains"],
-    image: "/assets/kwality/company/Kwality Logo - White English-01.png"
+    image: "/assets/kwality/company/Kwality Logo - White English-01.webp"
   },
   {
     id: "kwality-beverages",
@@ -424,7 +424,7 @@ export const PRODUCTS: ProductItem[] = [
     description: "Introduced in 2018 in UAE and expanding to the UK. Authentic spiced dairy drinks, badam milk, lassi, and natural mango juices.",
     packSize: "Bottles & Tetra Packs",
     features: ["Traditional Indian dairy recipes", "Real saffron, almond & mango notes", "Distributed in UAE and exported to UK"],
-    image: "/assets/kwality/company/Kwality Logo - White English-01.png"
+    image: "/assets/kwality/company/Kwality Logo - White English-01.webp"
   },
 
   // --- Private Label & Contract Manufacturing ---
@@ -442,7 +442,7 @@ export const PRODUCTS: ProductItem[] = [
       "Warner Bros licensed manufacturing partner",
       "Extensive cold storage and loading infrastructure"
     ],
-    image: "/assets/kwality/company/Kwality Logo - White English-01.png"
+    image: "/assets/kwality/company/Kwality Logo - White English-01.webp"
   }
 ];
 
@@ -452,52 +452,52 @@ export const TESTIMONIALS: Testimonial[] = [
     role: "General Manager",
     company: "International Agencies Co Ltd (INTERCOL), Kingdom of Bahrain",
     quote: "We started importing Kwality Ice Cream in the 1960s, but our formal association started in 1970. They have been a reliable long-term supplier of products to INTERCOL in the Kingdom of Bahrain. We are proud to be associated with Kwality as we feel there is a unique bond between us. They have always been supportive & responsive.",
-    image: "/assets/kwality/retail/Santosh Pai, General Manager, Intercol.png"
+    image: "/assets/kwality/retail/Santosh Pai, General Manager, Intercol.webp"
   },
   {
     name: "John Varghese",
     role: "General Manager",
     company: "Al Seer, Sultanate of Oman",
     quote: "We have been working with Graviss Group & Kwality since 2010 & it gives us immense pleasure to be associated with them. Our relationship has only got stronger by the years & will continue to do so. We wish all the very best and hope to distribute more and more for Kwality products in Oman.",
-    image: "/assets/kwality/retail/John Varghese, General Manager, Al Seer.png"
+    image: "/assets/kwality/retail/John Varghese, General Manager, Al Seer.webp"
   },
   {
     name: "V. Gurusamy",
     role: "Transportation Engineer (31 Years with PIC)",
     company: "Pure Ice Cream Co. L.L.C., Sharjah",
     quote: "It's an honour and a privilege to be part of this wonderful company that deeply cares about its employees and customers. During my 31 years of working, I have hardly come across an organisation that values the lives of its employees like Pure Ice Cream. The work environment is collaborative and positive.",
-    image: "/assets/kwality/retail/gurusamy1.jpeg"
+    image: "/assets/kwality/retail/gurusamy1.webp"
   },
   {
     name: "Jacob Sam",
     role: "Territory Manager – Abu Dhabi & Al Ain (22 Years with PIC)",
     company: "Pure Ice Cream Co. L.L.C., UAE",
     quote: "I have been employed with Pure Ice Creams for the last 22 years. The one thing that keeps Pure Ice Cream special is that the management considers its employees as family. I feel very proud and fortunate to be part of the company's growth over the years.",
-    image: "/assets/kwality/retail/jacob1.jpeg"
+    image: "/assets/kwality/retail/jacob1.webp"
   },
   {
     name: "Sushil Mathur",
     role: "Territory Manager – Northern Emirates (41 Years with PIC)",
     company: "Pure Ice Cream Co. L.L.C., UAE",
     quote: "Having spent 41 years in the organization I can proudly say I have grown right alongside PIC. One could say I have found not just decades of experience, but also friendship and a sense of family in this team. Proud to be in PIC.",
-    image: "/assets/kwality/retail/suhil.jpg"
+    image: "/assets/kwality/retail/suhil.webp"
   },
   {
     name: "Ritu Chaturvedi",
     role: "Food Stylist, Blogger & Influencer",
     company: "UAE",
     quote: "As a customer and food stylist, I really appreciate the authentic quality of Kwality products. The paneer is remarkably soft and fresh, rarely found in the UAE, and their heritage ice cream is a staple for our family celebrations.",
-    image: "/assets/kwality/retail/ritu.jpeg"
+    image: "/assets/kwality/retail/ritu.webp"
   }
 ];
 
 export const GALLERY_ITEMS = [
-  { title: "Gulf Food Exhibition 2020", year: "2020", img: "/assets/kwality/gallery/Gulf Food 2020.JPG" },
-  { title: "Gulf Food Exhibition 2019", year: "2019", img: "/assets/kwality/gallery/Gulf Food 2019.JPG" },
-  { title: "Gulf Food Exhibition 2018", year: "2018", img: "/assets/kwality/gallery/Gulf Food 2018.JPG" },
-  { title: "Gulf Food Exhibition 2017", year: "2017", img: "/assets/kwality/gallery/Gulf Food 2017.JPG" },
-  { title: "Gulf Food International Showcase", year: "2016", img: "/assets/kwality/gallery/Gulf Food 2016.JPG" },
-  { title: "Pure Ice Cream Corporate Milestone", year: "Corporate", img: "/assets/kwality/gallery/Events-01.jpg" },
-  { title: "Kwality Trade Partner Gala", year: "Corporate", img: "/assets/kwality/gallery/Events-02.jpg" },
-  { title: "Annual Operations Meet", year: "Sharjah Hub", img: "/assets/kwality/gallery/Events-04.jpg" }
+  { title: "Gulf Food Exhibition 2020", year: "2020", img: "/assets/kwality/gallery/Gulf Food 2020.webp" },
+  { title: "Gulf Food Exhibition 2019", year: "2019", img: "/assets/kwality/gallery/Gulf Food 2019.webp" },
+  { title: "Gulf Food Exhibition 2018", year: "2018", img: "/assets/kwality/gallery/Gulf Food 2018.webp" },
+  { title: "Gulf Food Exhibition 2017", year: "2017", img: "/assets/kwality/gallery/Gulf Food 2017.webp" },
+  { title: "Gulf Food International Showcase", year: "2016", img: "/assets/kwality/gallery/Gulf Food 2016.webp" },
+  { title: "Pure Ice Cream Corporate Milestone", year: "Corporate", img: "/assets/kwality/gallery/Events-01.webp" },
+  { title: "Kwality Trade Partner Gala", year: "Corporate", img: "/assets/kwality/gallery/Events-02.webp" },
+  { title: "Annual Operations Meet", year: "Sharjah Hub", img: "/assets/kwality/gallery/Events-04.webp" }
 ];
