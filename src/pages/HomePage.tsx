@@ -18,12 +18,28 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           1. HERO SECTION: Full-Width, Visually Immersive (~85vh)
           ========================================================================= */}
       <section className="hero-fullwidth">
-        {/* Background Landscape Photo with Dark Cinematic Overlay */}
-        <img
-          src="/assets/kwality/gallery/Gulf Food 2020.JPG"
-          alt="Kwality International Presence"
-          className="hero-bg-media"
-        />
+        {/* Background Landscape Photo with Dark Cinematic Overlay (Responsive WebP + LCP Priority) */}
+        <picture>
+          <source
+            media="(max-width: 768px)"
+            srcSet="/assets/kwality/gallery/Gulf Food 2020-mobile.webp"
+            type="image/webp"
+          />
+          <source
+            srcSet="/assets/kwality/gallery/Gulf Food 2020.webp"
+            type="image/webp"
+          />
+          <img
+            src="/assets/kwality/gallery/Gulf Food 2020.webp"
+            alt="Kwality International Presence"
+            className="hero-bg-media"
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            width={1920}
+            height={1440}
+          />
+        </picture>
         <div className="hero-overlay" />
 
         {/* Ambient Subtle Glow */}
@@ -210,8 +226,11 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                 }}
               >
                 <img
-                  src="/assets/kwality/horeca/Pistachio.png"
+                  src="/assets/kwality/horeca/Pistachio.webp"
                   alt="Kwality Signature Gourmet Pistachio Tub"
+                  decoding="async"
+                  width={720}
+                  height={720}
                   style={{
                     maxHeight: "360px",
                     maxWidth: "100%",
@@ -230,8 +249,11 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                   transition: "transform 0.4s ease"
                 }}>
                   <img
-                    src="/assets/kwality/retail/JumboCone.png"
+                    src="/assets/kwality/retail/JumboCone.webp"
                     alt="Kwality Jumbo Cone"
+                    decoding="async"
+                    width={400}
+                    height={400}
                     style={{ maxHeight: "200px", width: "auto" }}
                   />
                 </div>
@@ -245,8 +267,11 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                   filter: "drop-shadow(0 15px 25px rgba(0, 0, 0, 0.45))"
                 }}>
                   <img
-                    src="/assets/kwality/retail/RoyalKoolfiSunde.png"
+                    src="/assets/kwality/retail/RoyalKoolfiSunde.webp"
                     alt="Kwality Royal Koolfi Sundae"
+                    decoding="async"
+                    width={340}
+                    height={340}
                     style={{ maxHeight: "170px", width: "auto" }}
                   />
                 </div>
