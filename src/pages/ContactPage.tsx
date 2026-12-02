@@ -1,179 +1,194 @@
-import { useState } from "react";
-import { Page } from "../components/Header";
+import { useState, useEffect } from "react";
+import { AppRoute } from "../router";
 import { COMPANY_INFO } from "../data/kwalityData";
-import { Reveal } from "../components/motion";
+import { CONTACT_CATEGORIES, ContactCategoryConfig } from "../data/corporateData";
+import PageHero from "../components/PageHero";
+import {
+  ArrowRightIcon,
+  CheckCircleIcon,
+  MailIcon,
+  MapPinIcon,
+  PhoneIcon,
+} from "../components/Icons";
 
 interface ContactPageProps {
-  onNavigate: (page: Page) => void;
+  categoryId: ContactCategoryConfig["id"];
+  onNavigate: (route: AppRoute) => void;
 }
 
-export default function ContactPage({ onNavigate }: ContactPageProps) {
+export default function ContactPage({
+  categoryId,
+  onNavigate,
+}: ContactPageProps) {
+  const activeCategory =
+    CONTACT_CATEGORIES.find((c) => c.id === categoryId) || CONTACT_CATEGORIES[0];
+
   const [formData, setFormData] = useState({
     fullName: "",
-    companyName: "",
+    organization: "",
     email: "",
     phone: "",
     country: "United Arab Emirates",
-    enquiryType: "Business Partnership",
+    subOption: activeCategory.subOptions[0],
+    referenceDetail: "",
     message: "",
   });
-  const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    setFormData((prev) => ({
+      ...prev,
+      subOption: activeCategory.subOptions[0],
+      referenceDetail: "",
+    }));
+    setErrors({});
+    setSubmitted(false);
+  }, [categoryId, activeCategory]);
+
+  const requiresOrganization = categoryId !== "customer-feedback";
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
     if (!formData.fullName.trim()) newErrors.fullName = "Full name is required.";
     if (!formData.email.trim()) {
-      newErrors.email = "Business email address is required.";
+      newErrors.email = "Email address is required.";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       newErrors.email = "Please enter a valid email address.";
     }
-    if (!formData.companyName.trim()) newErrors.companyName = "Company / Organization name is required.";
-    if (!formData.message.trim()) newErrors.message = "Please describe your enquiry.";
+    if (requiresOrganization && !formData.organization.trim()) {
+      newErrors.organization =
+        categoryId === "supplier-vendor"
+          ? "Supplier / Company name is required."
+          : "Brand, Company, or Channel name is required.";
+    }
+    if (!formData.message.trim()) {
+      newErrors.message = "Please enter details of your enquiry.";
+    }
     return newErrors;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const validationErrors = validate();
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
+    const errs = validate();
+    if (Object.keys(errs).length > 0) {
+      setErrors(errs);
       return;
     }
-    setSubmitted(true);
     setErrors({});
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: "" }));
-  };
-
-  const inputStyle = (hasError: boolean) => ({
-    width: "100%",
-    padding: "0.8rem 1rem",
-    border: `1.5px solid ${hasError ? "#C33F97" : "#CBD5E1"}`,
-    borderRadius: "6px",
-    fontFamily: "Poppins, sans-serif",
-    fontSize: "0.9rem",
-    color: "#0F172A",
-    backgroundColor: "#FFFFFF",
-    outline: "none",
-    boxSizing: "border-box" as const,
-    transition: "border-color 0.25s, box-shadow 0.25s",
-  });
-
-  const labelStyle = {
-    display: "block",
-    fontFamily: "Poppins, sans-serif",
-    fontWeight: 600,
-    fontSize: "0.85rem",
-    color: "#24235C",
-    marginBottom: "0.4rem",
-  };
-
-  const errorStyle = {
-    fontSize: "0.78rem",
-    color: "#C33F97", // Signature Magenta error/alert
-    marginTop: "0.3rem",
-    fontFamily: "Poppins, sans-serif",
-    fontWeight: 500,
+    setSubmitted(true);
   };
 
   return (
-    <div style={{ backgroundColor: "#F8FAFC", color: "#0F172A", overflowX: "hidden" }}>
-      {/* Header Banner */}
-      <section style={{ backgroundColor: "#24235C", padding: "4.5rem 1.5rem", textAlign: "center", color: "#FFFFFF" }}>
-        <Reveal direction="fade">
-          <div style={{ maxWidth: "800px", margin: "0 auto" }}>
-            <div style={{
-              display: "inline-block",
-              backgroundColor: "rgba(38, 92, 170, 0.4)",
-              color: "#D4BC8A",
-              padding: "0.35rem 1.1rem",
-              borderRadius: "20px",
-              fontSize: "0.8rem",
-              fontWeight: 700,
-              marginBottom: "1rem",
-              border: "1px solid rgba(212, 188, 138, 0.4)",
-              letterSpacing: "0.06em"
-            }}>
-              CORPORATE & TRADE CONTACT
-            </div>
-            <h1 style={{ fontFamily: "Lora, serif", fontWeight: 700, fontSize: "2.8rem", color: "#FFFFFF", marginBottom: "1rem", marginTop: 0 }}>
-              Corporate & Trade Enquiries
-            </h1>
-            <p style={{ fontSize: "1.08rem", color: "#CBD5E1", lineHeight: 1.8, margin: 0 }}>
-              Connect with Pure Ice Cream Co. L.L.C. headquarters in Sharjah, UAE for distribution partnerships, foodservice supply, and contract manufacturing.
-            </p>
-          </div>
-        </Reveal>
+    <div style={{ backgroundColor: "#FFFFFF", color: "#0F172A", overflowX: "hidden" }}>
+      <PageHero
+        variant="clean-light"
+        eyebrow={activeCategory.eyebrow}
+        title={`Contact Us — ${activeCategory.title}`}
+        subtitle={activeCategory.description}
+        breadcrumbs={[
+          { label: "Contact Us", route: "/contact/customer-feedback" },
+          { label: activeCategory.title },
+        ]}
+        onNavigate={onNavigate}
+      />
+
+      {/* Sleek 3-Column Category Switcher Strip */}
+      <section className="bg-[#F8FAFC] border-b border-slate-200 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200">
+          {CONTACT_CATEGORIES.map((cat) => {
+            const isSelected = cat.id === activeCategory.id;
+            return (
+              <button
+                key={cat.id}
+                onClick={() => onNavigate(cat.route)}
+                className="text-left py-5 px-4 sm:px-6 cursor-pointer transition-colors bg-transparent border-0 relative"
+                style={{
+                  backgroundColor: isSelected ? "#FFFFFF" : "transparent",
+                }}
+              >
+                {isSelected && (
+                  <span className="absolute top-0 left-0 right-0 h-[3px] bg-[#265CAA]" />
+                )}
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#265CAA] mb-1">
+                  {cat.eyebrow}
+                </div>
+                <div
+                  className="text-lg font-bold text-[#24235C] mb-1.5"
+                  style={{ fontFamily: "Lora, Georgia, serif" }}
+                >
+                  {cat.title}
+                </div>
+                <div className="inline-flex items-center gap-1.5 text-xs text-slate-600">
+                  <MailIcon size={13} className="text-[#265CAA]" />
+                  <span>{cat.dedicatedEmail}</span>
+                  <span className="text-slate-400">(Demo)</span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
       </section>
 
-      {/* Main Form and Corporate Information */}
-      <section style={{ padding: "4.5rem 1.5rem" }}>
-        <div style={{
-          maxWidth: "1200px",
-          margin: "0 auto",
-          display: "grid",
-          gridTemplateColumns: "1.1fr 0.9fr",
-          gap: "3.5rem"
-        }}>
-          {/* Form Card */}
-          <Reveal direction="left">
-            <div style={{
-              backgroundColor: "#FFFFFF",
-              padding: "2.5rem 2rem",
-              borderRadius: "16px",
-              border: "1px solid #E2E8F0",
-              boxShadow: "0 8px 24px rgba(36, 35, 92, 0.05)"
-            }}>
-              <h2 style={{ fontFamily: "Lora, serif", fontWeight: 700, fontSize: "1.6rem", color: "#24235C", marginTop: 0, marginBottom: "0.5rem" }}>
-                Submit an Enquiry
-              </h2>
-              <p style={{ fontSize: "0.88rem", color: "#64748B", marginBottom: "1.8rem" }}>
-                Please complete the form below. Our commercial team will review your inquiry and follow up directly.
+      {/* Main Form + Category Contact Info */}
+      <section className="py-12 md:py-18 px-4 sm:px-6 bg-white">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          {/* Left Form */}
+          <div className="lg:col-span-7">
+            <div className="bg-white p-6 sm:p-8 rounded-md border border-slate-200">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <h2
+                  className="text-2xl font-bold text-[#24235C] m-0"
+                  style={{ fontFamily: "Lora, Georgia, serif" }}
+                >
+                  {activeCategory.title} Enquiry
+                </h2>
+                <span className="text-[11px] text-slate-400 font-medium">
+                  Frontend Demo Form
+                </span>
+              </div>
+              <p className="text-sm text-slate-600 mb-6">
+                {activeCategory.description}
               </p>
 
               {submitted ? (
-                <div style={{
-                  backgroundColor: "#F0F4FA",
-                  border: "2px solid #265CAA",
-                  borderRadius: "10px",
-                  padding: "2.5rem 2rem",
-                  textAlign: "center"
-                }}>
-                  <div style={{ fontSize: "3rem", marginBottom: "1rem" }}>✅</div>
-                  <h3 style={{ fontFamily: "Lora, serif", fontWeight: 700, fontSize: "1.4rem", color: "#265CAA", margin: "0 0 0.8rem 0" }}>
-                    Enquiry Recorded Successfully
+                <div className="bg-[#F8FAFC] border border-[#265CAA] rounded-md p-6 sm:p-8 text-center">
+                  <CheckCircleIcon
+                    size={34}
+                    className="mx-auto mb-3 text-[#265CAA]"
+                  />
+                  <h3
+                    className="text-xl font-bold text-[#24235C] mb-2 mt-0"
+                    style={{ fontFamily: "Lora, Georgia, serif" }}
+                  >
+                    Demo Enquiry Recorded
                   </h3>
-                  <p style={{ fontSize: "0.92rem", color: "#64748B", lineHeight: 1.7, marginBottom: "1.5rem" }}>
-                    Thank you, <strong>{formData.fullName}</strong>. Your inquiry regarding <strong>{formData.enquiryType}</strong> on behalf of <strong>{formData.companyName}</strong> has been logged in our front-end demonstration system.
+                  <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                    Thank you, <strong>{formData.fullName}</strong>. Your{" "}
+                    <strong>{activeCategory.title}</strong> enquiry ({formData.subOption})
+                    has been validated and recorded locally for presentation.{" "}
+                    <strong>No emails are sent from this frontend demo.</strong>
                   </p>
-                  <div style={{
-                    fontSize: "0.82rem",
-                    color: "#24235C",
-                    backgroundColor: "#FFFFFF",
-                    padding: "1rem",
-                    borderRadius: "6px",
-                    border: "1px dashed #CBD5E1",
-                    marginBottom: "1.5rem",
-                    lineHeight: 1.6
-                  }}>
-                    For urgent commercial matters, you may contact our Sharjah headquarters directly at <strong>+971 65332153</strong> or email <strong>pureices@emirates.net.ae</strong>.
+                  <div className="text-xs bg-white p-4 rounded border border-slate-200 text-slate-600 mb-5 leading-relaxed">
+                    Demo Category Address:{" "}
+                    <strong>{activeCategory.dedicatedEmail}</strong>
+                    <br />
+                    Verified Corporate Fallback:{" "}
+                    <strong>{activeCategory.fallbackEmail}</strong> · Phone:{" "}
+                    <strong>{activeCategory.phone}</strong>
                   </div>
                   <button
-                    className="btn-primary"
+                    className="btn-primary text-sm"
                     onClick={() => {
                       setSubmitted(false);
                       setFormData({
                         fullName: "",
-                        companyName: "",
+                        organization: "",
                         email: "",
                         phone: "",
                         country: "United Arab Emirates",
-                        enquiryType: "Business Partnership",
+                        subOption: activeCategory.subOptions[0],
+                        referenceDetail: "",
                         message: "",
                       });
                     }}
@@ -182,213 +197,261 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} noValidate>
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", marginBottom: "1.2rem" }}>
+                <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label style={labelStyle}>Full Name *</label>
+                      <label className="block text-xs font-semibold text-[#24235C] mb-1">
+                        Full Name *
+                      </label>
                       <input
                         type="text"
-                        name="fullName"
                         value={formData.fullName}
-                        onChange={handleChange}
-                        placeholder="e.g. John Doe"
-                        style={inputStyle(!!errors.fullName)}
-                        onFocus={(e) => e.target.style.borderColor = "#265CAA"}
-                        onBlur={(e) => e.target.style.borderColor = errors.fullName ? "#C33F97" : "#CBD5E1"}
+                        onChange={(e) => {
+                          setFormData({ ...formData, fullName: e.target.value });
+                          if (errors.fullName) setErrors({ ...errors, fullName: "" });
+                        }}
+                        placeholder="e.g. Tariq Al Qasimi"
+                        className="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm outline-none focus:border-[#265CAA]"
                       />
-                      {errors.fullName && <div style={errorStyle}>{errors.fullName}</div>}
+                      {errors.fullName && (
+                        <div className="text-xs text-[#C33F97] mt-1">
+                          {errors.fullName}
+                        </div>
+                      )}
                     </div>
+
                     <div>
-                      <label style={labelStyle}>Company / Organization *</label>
+                      <label className="block text-xs font-semibold text-[#24235C] mb-1">
+                        {categoryId === "customer-feedback"
+                          ? "Emirate / City (Optional)"
+                          : categoryId === "supplier-vendor"
+                          ? "Supplier / Company Name *"
+                          : "Company, Brand or Media Handle *"}
+                      </label>
                       <input
                         type="text"
-                        name="companyName"
-                        value={formData.companyName}
-                        onChange={handleChange}
-                        placeholder="e.g. Retail Group / Hotel"
-                        style={inputStyle(!!errors.companyName)}
-                        onFocus={(e) => e.target.style.borderColor = "#265CAA"}
-                        onBlur={(e) => e.target.style.borderColor = errors.companyName ? "#C33F97" : "#CBD5E1"}
+                        value={formData.organization}
+                        onChange={(e) => {
+                          setFormData({ ...formData, organization: e.target.value });
+                          if (errors.organization)
+                            setErrors({ ...errors, organization: "" });
+                        }}
+                        placeholder={
+                          categoryId === "customer-feedback"
+                            ? "e.g. Sharjah, Dubai, Abu Dhabi"
+                            : categoryId === "supplier-vendor"
+                            ? "e.g. Gulf Packaging Solutions LLC"
+                            : "e.g. Retail Group / Creator Channel"
+                        }
+                        className="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm outline-none focus:border-[#265CAA]"
                       />
-                      {errors.companyName && <div style={errorStyle}>{errors.companyName}</div>}
+                      {errors.organization && (
+                        <div className="text-xs text-[#C33F97] mt-1">
+                          {errors.organization}
+                        </div>
+                      )}
                     </div>
                   </div>
 
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", marginBottom: "1.2rem" }}>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label style={labelStyle}>Business Email *</label>
+                      <label className="block text-xs font-semibold text-[#24235C] mb-1">
+                        Email Address *
+                      </label>
                       <input
                         type="email"
-                        name="email"
                         value={formData.email}
-                        onChange={handleChange}
-                        placeholder="e.g. john@company.com"
-                        style={inputStyle(!!errors.email)}
-                        onFocus={(e) => e.target.style.borderColor = "#265CAA"}
-                        onBlur={(e) => e.target.style.borderColor = errors.email ? "#C33F97" : "#CBD5E1"}
+                        onChange={(e) => {
+                          setFormData({ ...formData, email: e.target.value });
+                          if (errors.email) setErrors({ ...errors, email: "" });
+                        }}
+                        placeholder="name@company.com"
+                        className="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm outline-none focus:border-[#265CAA]"
                       />
-                      {errors.email && <div style={errorStyle}>{errors.email}</div>}
+                      {errors.email && (
+                        <div className="text-xs text-[#C33F97] mt-1">
+                          {errors.email}
+                        </div>
+                      )}
                     </div>
+
                     <div>
-                      <label style={labelStyle}>Contact Phone</label>
+                      <label className="block text-xs font-semibold text-[#24235C] mb-1">
+                        Phone Number
+                      </label>
                       <input
                         type="tel"
-                        name="phone"
                         value={formData.phone}
-                        onChange={handleChange}
+                        onChange={(e) =>
+                          setFormData({ ...formData, phone: e.target.value })
+                        }
                         placeholder="+971 50 123 4567"
-                        style={inputStyle(false)}
-                        onFocus={(e) => e.target.style.borderColor = "#265CAA"}
-                        onBlur={(e) => e.target.style.borderColor = "#CBD5E1"}
+                        className="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm outline-none focus:border-[#265CAA]"
                       />
                     </div>
                   </div>
 
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", marginBottom: "1.2rem" }}>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label style={labelStyle}>Enquiry Category *</label>
+                      <label className="block text-xs font-semibold text-[#24235C] mb-1">
+                        {activeCategory.subOptionsLabel}
+                      </label>
                       <select
-                        name="enquiryType"
-                        value={formData.enquiryType}
-                        onChange={handleChange}
-                        style={inputStyle(false)}
-                        onFocus={(e) => e.target.style.borderColor = "#265CAA"}
-                        onBlur={(e) => e.target.style.borderColor = "#CBD5E1"}
+                        value={formData.subOption}
+                        onChange={(e) =>
+                          setFormData({ ...formData, subOption: e.target.value })
+                        }
+                        className="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm bg-white outline-none focus:border-[#265CAA]"
                       >
-                        <option value="Business Partnership">Business Partnership</option>
-                        <option value="Distribution Enquiry">Distribution Enquiry (UAE / GCC)</option>
-                        <option value="Private Label / Manufacturing">Private Label / Co-Packing</option>
-                        <option value="HoReCa / Foodservice Supply">HoReCa & Catering Supply</option>
-                        <option value="International Export">International Export Enquiry</option>
-                        <option value="General Enquiry">General Corporate Enquiry</option>
+                        {activeCategory.subOptions.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
                       </select>
                     </div>
+
                     <div>
-                      <label style={labelStyle}>Operating Country / Region</label>
+                      <label className="block text-xs font-semibold text-[#24235C] mb-1">
+                        {categoryId === "customer-feedback"
+                          ? "Product / Brand & Optional Batch Code"
+                          : categoryId === "supplier-vendor"
+                          ? "Certifications Held (Optional)"
+                          : "Operating Country / Region"}
+                      </label>
                       <input
                         type="text"
-                        name="country"
-                        value={formData.country}
-                        onChange={handleChange}
-                        placeholder="e.g. UAE, Saudi Arabia, Oman"
-                        style={inputStyle(false)}
-                        onFocus={(e) => e.target.style.borderColor = "#265CAA"}
-                        onBlur={(e) => e.target.style.borderColor = "#CBD5E1"}
+                        value={
+                          categoryId === "consumer-brand-collaboration"
+                            ? formData.country
+                            : formData.referenceDetail
+                        }
+                        onChange={(e) => {
+                          if (categoryId === "consumer-brand-collaboration") {
+                            setFormData({ ...formData, country: e.target.value });
+                          } else {
+                            setFormData({
+                              ...formData,
+                              referenceDetail: e.target.value,
+                            });
+                          }
+                        }}
+                        placeholder={
+                          categoryId === "customer-feedback"
+                            ? "e.g. Kwality Jumbo Cone / Batch #"
+                            : categoryId === "supplier-vendor"
+                            ? "e.g. ISO 22000, HACCP, Halal"
+                            : "e.g. UAE, Oman, Bahrain"
+                        }
+                        className="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm outline-none focus:border-[#265CAA]"
                       />
                     </div>
                   </div>
 
-                  <div style={{ marginBottom: "1.8rem" }}>
-                    <label style={labelStyle}>Details of Your Enquiry *</label>
+                  <div>
+                    <label className="block text-xs font-semibold text-[#24235C] mb-1">
+                      Enquiry Details *
+                    </label>
                     <textarea
-                      name="message"
                       rows={4}
                       value={formData.message}
-                      onChange={handleChange}
-                      placeholder="Please specify estimated volumes, preferred product categories, or contract specifications..."
-                      style={{ ...inputStyle(!!errors.message), resize: "vertical" }}
-                      onFocus={(e) => e.target.style.borderColor = "#265CAA"}
-                      onBlur={(e) => e.target.style.borderColor = errors.message ? "#C33F97" : "#CBD5E1"}
+                      onChange={(e) => {
+                        setFormData({ ...formData, message: e.target.value });
+                        if (errors.message) setErrors({ ...errors, message: "" });
+                      }}
+                      placeholder={activeCategory.messagePlaceholder}
+                      className="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm outline-none focus:border-[#265CAA]"
                     />
-                    {errors.message && <div style={errorStyle}>{errors.message}</div>}
+                    {errors.message && (
+                      <div className="text-xs text-[#C33F97] mt-1">
+                        {errors.message}
+                      </div>
+                    )}
                   </div>
 
-                  <button
-                    type="submit"
-                    className="btn-primary"
-                    style={{ width: "100%", padding: "0.9rem", fontSize: "1rem" }}
-                  >
-                    <span>Send Corporate Enquiry</span>
-                    <span className="btn-arrow">→</span>
+                  <button type="submit" className="btn-primary w-full py-3">
+                    <span>Submit {activeCategory.shortTitle} Enquiry</span>
+                    <ArrowRightIcon size={15} className="btn-arrow" />
                   </button>
                 </form>
               )}
             </div>
-          </Reveal>
+          </div>
 
-          {/* Official Headquarters Info */}
-          <Reveal direction="right">
-            <div>
-              <div style={{
-                backgroundColor: "#FFFFFF",
-                padding: "2.4rem",
-                borderRadius: "16px",
-                border: "1px solid #E2E8F0",
-                boxShadow: "0 8px 24px rgba(36, 35, 92, 0.05)",
-                marginBottom: "2rem"
-              }}>
-                <h3 style={{
-                  fontFamily: "Lora, serif",
-                  fontWeight: 700,
-                  fontSize: "1.3rem",
-                  color: "#24235C",
-                  marginTop: 0,
-                  marginBottom: "1.4rem",
-                  borderBottom: "2px solid #E2E8F0",
-                  paddingBottom: "0.6rem"
-                }}>
-                  Head Office & Manufacturing Hub
-                </h3>
-                <div style={{ display: "flex", flexDirection: "column", gap: "1.3rem", fontSize: "0.92rem", color: "#64748B" }}>
-                  <div style={{ display: "flex", gap: "14px", alignItems: "flex-start" }}>
-                    <span style={{ fontSize: "1.3rem" }}>📍</span>
-                    <div>
-                      <strong style={{ color: "#24235C", display: "block", marginBottom: "3px" }}>Corporate Address:</strong>
-                      <span style={{ lineHeight: 1.6 }}>{COMPANY_INFO.headquarters}</span>
-                    </div>
+          {/* Right: Direct Category Contact + Verified HQ Details */}
+          <div className="lg:col-span-5 space-y-6">
+            <div
+              className="rounded-md p-6 sm:p-8 text-white"
+              style={{
+                backgroundColor: "#24235C",
+                borderTop: "3px solid #D4BC8A",
+              }}
+            >
+              <div className="eyebrow-label-light mb-2">Direct Category Desk</div>
+              <h3
+                className="text-xl font-bold text-white mb-5 mt-0"
+                style={{ fontFamily: "Lora, Georgia, serif" }}
+              >
+                {activeCategory.title}
+              </h3>
+
+              <div className="space-y-5 text-sm">
+                <div className="pb-4 border-b border-white/15">
+                  <div className="text-[11px] text-[#D4BC8A] font-semibold uppercase tracking-wider mb-1">
+                    Dedicated Category Email (Illustrative Demo)
                   </div>
-
-                  <div style={{ display: "flex", gap: "14px", alignItems: "center" }}>
-                    <span style={{ fontSize: "1.3rem" }}>📞</span>
-                    <div>
-                      <strong style={{ color: "#24235C", display: "block" }}>Phone:</strong>
-                      <span>{COMPANY_INFO.phone}</span>
-                    </div>
+                  <div className="text-base font-bold text-white break-all">
+                    {activeCategory.dedicatedEmail}
                   </div>
-
-                  <div style={{ display: "flex", gap: "14px", alignItems: "center" }}>
-                    <span style={{ fontSize: "1.3rem" }}>✉️</span>
-                    <div>
-                      <strong style={{ color: "#24235C", display: "block" }}>Email:</strong>
-                      <span>{COMPANY_INFO.email}</span>
-                    </div>
+                  <div className="text-xs text-slate-300 mt-1">
+                    {activeCategory.emailNote}
                   </div>
+                </div>
 
-                  <div style={{ display: "flex", gap: "14px", alignItems: "center" }}>
-                    <span style={{ fontSize: "1.3rem" }}>🏢</span>
-                    <div>
-                      <strong style={{ color: "#24235C", display: "block" }}>Parent Organization:</strong>
-                      <span>Graviss Group (Mumbai, India)</span>
+                <div className="flex items-center gap-3 text-slate-200">
+                  <PhoneIcon size={16} className="text-[#D4BC8A] shrink-0" />
+                  <div>
+                    <div className="text-[11px] text-slate-400">
+                      Verified HQ Telephone
+                    </div>
+                    <div className="font-semibold text-white">
+                      {activeCategory.phone}
                     </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Distribution Footprint Box */}
-              <div style={{
-                backgroundColor: "#F0F4FA",
-                padding: "2rem",
-                borderRadius: "14px",
-                border: "1px solid #E2E8F0"
-              }}>
-                <h4 style={{ fontFamily: "Lora, serif", fontWeight: 700, fontSize: "1.1rem", color: "#24235C", margin: "0 0 0.8rem 0" }}>
-                  Direct Distribution Footprint
-                </h4>
-                <p style={{ fontSize: "0.88rem", color: "#64748B", lineHeight: 1.7, margin: 0 }}>
-                  Our direct distribution fleet operates across all Emirates of the UAE, maintaining strict cold-chain compliance. Regional distribution partners manage direct delivery in the Kingdom of Bahrain, Sultanate of Oman, Qatar, and Kuwait.
-                </p>
+                <div className="text-xs text-slate-300 pt-2 border-t border-white/15">
+                  {activeCategory.responseTarget}
+                </div>
               </div>
             </div>
-          </Reveal>
-        </div>
 
-        <style>{`
-          @media (max-width: 900px) {
-            section > div[style*="grid-template-columns: 1.1fr 0.9fr"] {
-              grid-template-columns: 1fr !important;
-            }
-          }
-        `}</style>
+            <div className="bg-[#F8FAFC] p-6 sm:p-7 rounded-md border border-slate-200">
+              <h3
+                className="text-lg font-bold text-[#24235C] mt-0 mb-4 pb-2.5 border-b border-slate-200"
+                style={{ fontFamily: "Lora, Georgia, serif" }}
+              >
+                Sharjah Headquarters
+              </h3>
+              <div className="space-y-3 text-sm text-slate-600">
+                <div>
+                  <strong className="text-[#24235C] block">Legal Entity:</strong>
+                  Pure Ice Cream Co. L.L.C. (Part of Graviss Group)
+                </div>
+                <div className="flex gap-2.5 items-start">
+                  <MapPinIcon size={15} className="text-[#265CAA] shrink-0 mt-1" />
+                  <span>{COMPANY_INFO.headquarters}</span>
+                </div>
+                <div className="flex gap-2.5 items-center">
+                  <MailIcon size={14} className="text-[#265CAA] shrink-0" />
+                  <span>
+                    Verified Email: <strong>{COMPANY_INFO.email}</strong>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
     </div>
   );

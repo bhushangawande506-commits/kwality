@@ -1,218 +1,175 @@
-import { Page } from "../components/Header";
-import { MILESTONES, GALLERY_ITEMS, TESTIMONIALS } from "../data/kwalityData";
+import { AppRoute } from "../router";
 import { Reveal } from "../components/motion";
+import PageHero from "../components/PageHero";
+import { ArrowRightIcon } from "../components/Icons";
+import { getResponsiveSrcSet } from "../utils/responsiveImage";
 
 interface AboutPageProps {
-  onNavigate: (page: Page) => void;
+  onNavigate: (route: AppRoute) => void;
 }
 
 export default function AboutPage({ onNavigate }: AboutPageProps) {
-  const handleNav = (page: Page) => {
-    onNavigate(page);
-    window.scrollTo(0, 0);
-  };
-
   return (
-    <div style={{ backgroundColor: "#F8FAFC", color: "#0F172A", overflowX: "hidden" }}>
-      {/* Header Banner */}
-      <section style={{ backgroundColor: "#24235C", padding: "4.5rem 1.5rem", textAlign: "center", color: "#FFFFFF", position: "relative" }}>
-        <Reveal direction="fade">
-          <div style={{ maxWidth: "800px", margin: "0 auto" }}>
-            <div style={{
-              display: "inline-block",
-              backgroundColor: "rgba(38, 92, 170, 0.4)",
-              color: "#D4BC8A",
-              padding: "0.35rem 1.1rem",
-              borderRadius: "20px",
-              fontSize: "0.8rem",
-              fontWeight: 700,
-              marginBottom: "1rem",
-              border: "1px solid rgba(212, 188, 138, 0.4)",
-              letterSpacing: "0.06em"
-            }}>
-              ESTABLISHED 1977 IN SHARJAH, UAE
-            </div>
-            <h1 style={{ fontFamily: "Lora, serif", fontWeight: 700, fontSize: "2.8rem", color: "#FFFFFF", marginBottom: "1rem", marginTop: 0 }}>
-              Company Profile & Heritage
-            </h1>
-            <p style={{ fontSize: "1.08rem", color: "#CBD5E1", lineHeight: 1.8, margin: 0 }}>
-              Pure Ice Cream Co. L.L.C. — Over four decades of pioneering frozen dairy and authentic Indian heritage foods across the Middle East.
-            </p>
-          </div>
-        </Reveal>
-      </section>
+    <div style={{ backgroundColor: "#FFFFFF", color: "#0F172A", overflowX: "hidden" }}>
+      <PageHero
+        variant="editorial-split"
+        eyebrow="Established 1977 · Sharjah, UAE"
+        title="About Pure Ice Cream Co. L.L.C."
+        subtitle="Over four decades of pioneering commercial dairy manufacturing and authentic Indian heritage foods across the Middle East and global export markets."
+        breadcrumbs={[{ label: "About Us" }, { label: "About" }]}
+        onNavigate={onNavigate}
+        bgImage="/assets/kwality/gallery/Gulf Food 2019.webp"
+        imageAlt="Pure Ice Cream Co. L.L.C. 40th Anniversary Exhibition Showcase"
+        objectPosition="object-[center_35%]"
+      />
 
-      {/* Main Profile & Pure Ice Cream Co. Story */}
-      <section style={{ padding: "4.5rem 1.5rem", backgroundColor: "#F0F4FA" }}>
-        <div style={{
-          maxWidth: "1200px",
-          margin: "0 auto",
-          display: "grid",
-          gridTemplateColumns: "1.1fr 0.9fr",
-          gap: "3.5rem",
-          alignItems: "center"
-        }}>
-          <Reveal direction="left">
-            <div>
-              <div style={{
-                display: "inline-block",
-                backgroundColor: "#FFFFFF",
-                color: "#265CAA",
-                padding: "0.3rem 0.9rem",
-                borderRadius: "20px",
-                fontSize: "0.78rem",
-                fontWeight: 700,
-                marginBottom: "1rem",
-                border: "1px solid #E2E8F0"
-              }}>
-                PIONEERING THE REGION
-              </div>
-              <h2 style={{ fontFamily: "Lora, serif", fontWeight: 700, fontSize: "2.2rem", color: "#24235C", marginBottom: "1.2rem", marginTop: 0 }}>
-                The First Ice Cream Factory in the UAE & GCC
+      {/* Company Profile + Key Facts Ledger */}
+      <section className="py-16 md:py-22 px-4 sm:px-6 bg-white">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-7">
+            <Reveal direction="left">
+              <div className="eyebrow-label mb-3">Regional Pioneer</div>
+              <h2
+                className="text-3xl sm:text-4xl font-bold text-[#24235C] leading-tight mb-5 mt-0"
+                style={{ fontFamily: "Lora, Georgia, serif" }}
+              >
+                The First Ice Cream Factory in the UAE &amp; GCC
               </h2>
-              <p style={{ fontSize: "0.98rem", color: "#64748B", lineHeight: 1.85, marginBottom: "1rem" }}>
-                Kwality is one of the first few ice cream brands of India, founded around 1961. In order to expand internationally, our founders established themselves in the United Arab Emirates as <strong>Pure Ice Cream Co. L.L.C. (PIC)</strong> in 1977, setting up the 1st ever ice cream factory in the UAE and launching the Kwality brand as the first ever to be produced in the GCC.
+              <p className="text-slate-600 text-base leading-relaxed mb-4">
+                Kwality originated in India around 1961 as one of the country&apos;s
+                earliest ice cream brands. Expanding internationally in{" "}
+                <strong className="text-[#24235C]">1977</strong>, our founders
+                established <strong className="text-[#24235C]">Pure Ice Cream Co. L.L.C. (PIC)</strong>{" "}
+                in Sharjah—setting up the very first commercial ice cream plant in
+                the United Arab Emirates and launching the first locally produced
+                brand in the GCC.
               </p>
-              <p style={{ fontSize: "0.98rem", color: "#64748B", lineHeight: 1.85, marginBottom: "1rem" }}>
-                Kwality quickly earned a reputation as the region's premier affordable quality brand. Over the decades, our operations expanded from Sharjah across all GCC nations including Oman, Bahrain, Kuwait, and Qatar, and subsequently into Africa (Congo, Tanzania, Ethiopia), the UK, Singapore, Mauritius, and the United States.
+              <p className="text-slate-600 text-base leading-relaxed mb-7">
+                From Sharjah Industrial Area No. 2, operations expanded across Oman,
+                Bahrain, Kuwait, Qatar, and Saudi Arabia, and subsequently across
+                20+ export destinations in Africa, the UK, Singapore, Hong Kong,
+                Mauritius, and the United States.
               </p>
-              <div style={{
-                backgroundColor: "#FFFFFF",
-                padding: "1.4rem",
-                borderRadius: "8px",
-                border: "1px solid #E2E8F0",
-                borderLeft: "4px solid #265CAA",
-                marginTop: "1.5rem",
-                boxShadow: "0 2px 8px rgba(36, 35, 92, 0.03)"
-              }}>
-                <div style={{ fontFamily: "Lora, serif", fontWeight: 700, fontSize: "1rem", color: "#24235C", marginBottom: "0.3rem" }}>
+
+              <div
+                className="pl-5 py-1"
+                style={{ borderLeft: "3px solid #D4BC8A" }}
+              >
+                <div
+                  className="font-bold text-base text-[#24235C] mb-1"
+                  style={{ fontFamily: "Lora, Georgia, serif" }}
+                >
                   Part of the Graviss Group
                 </div>
-                <div style={{ fontSize: "0.88rem", color: "#64748B", lineHeight: 1.6 }}>
-                  Pure Ice Cream Co. L.L.C. is part of the Mumbai-based Graviss Group. Graviss brings decades of food and hospitality leadership, enabling extensive investments in advanced continuous extrusion lines, cold-chain automation, and food category expansions.
-                </div>
+                <p className="text-sm text-slate-600 leading-relaxed m-0">
+                  Founded in 1945 by Late Mr. I K Ghai, the Mumbai-based{" "}
+                  <strong>Graviss Group</strong> assumed strategic management in
+                  2009—bringing hospitality and dairy leadership across manufacturing
+                  facilities in India, the UAE, and the UK.
+                </p>
               </div>
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
 
-          {/* Corporate Facts Box */}
-          <Reveal direction="right">
-            <div style={{
-              backgroundColor: "#FFFFFF",
-              padding: "2.5rem 2rem",
-              borderRadius: "16px",
-              border: "1px solid #E2E8F0",
-              boxShadow: "0 8px 24px rgba(36, 35, 92, 0.05)"
-            }}>
-              <h3 style={{
-                fontFamily: "Lora, serif",
-                fontWeight: 700,
-                fontSize: "1.3rem",
-                color: "#24235C",
-                marginTop: 0,
-                marginBottom: "1.5rem",
-                borderBottom: "2px solid #E2E8F0",
-                paddingBottom: "0.5rem"
-              }}>
-                Corporate Essentials
-              </h3>
-              <div style={{ display: "flex", flexDirection: "column", gap: "1.2rem", fontSize: "0.9rem", color: "#64748B" }}>
-                <div>
-                  <strong style={{ color: "#24235C" }}>Legal Entity:</strong> Pure Ice Cream Co. L.L.C.
-                </div>
-                <div>
-                  <strong style={{ color: "#24235C" }}>Parent Group:</strong> Graviss Group (Mumbai, India)
-                </div>
-                <div>
-                  <strong style={{ color: "#24235C" }}>Year Founded in UAE:</strong> 1977 (Sharjah, UAE)
-                </div>
-                <div>
-                  <strong style={{ color: "#24235C" }}>Headquarters:</strong> Al Wasit Street, Industrial Area No. 2, Sharjah, UAE
-                </div>
-                <div>
-                  <strong style={{ color: "#24235C" }}>Direct Distribution:</strong> 6,000+ retail outlets in UAE; 9,000+ in the GCC
-                </div>
-                <div>
-                  <strong style={{ color: "#24235C" }}>Export Markets:</strong> Over 20 countries across GCC, Africa, Europe & North America
-                </div>
-                <div>
-                  <strong style={{ color: "#24235C" }}>B2B Capabilities:</strong> Largest Private Label Ice Cream Manufacturer in the GCC
-                </div>
+          {/* Crisp Hairline Corporate Ledger (Zero Box Borders) */}
+          <div className="lg:col-span-5">
+            <Reveal direction="right">
+              <div className="bg-[#F8FAFC] p-6 sm:p-8 rounded-md border-t-2 border-[#24235C]">
+                <h3
+                  className="text-xl font-bold text-[#24235C] mt-0 mb-5"
+                  style={{ fontFamily: "Lora, Georgia, serif" }}
+                >
+                  Corporate Essentials
+                </h3>
+                <dl className="divide-y divide-slate-200 m-0 text-sm">
+                  {[
+                    { k: "Legal Entity", v: "Pure Ice Cream Co. L.L.C." },
+                    { k: "Parent Group", v: "Graviss Group (Mumbai, India)" },
+                    { k: "UAE Founding", v: "1977 · Sharjah, UAE" },
+                    {
+                      k: "Headquarters",
+                      v: "Al Wasit Street, Industrial Area No. 2, PO Box 6172, Sharjah",
+                    },
+                    {
+                      k: "Direct Reach",
+                      v: "6,000+ UAE outlets · 9,000+ GCC outlets",
+                    },
+                    { k: "Export Footprint", v: "20+ countries globally" },
+                    {
+                      k: "Co-Packing Status",
+                      v: "GCC's largest Private Label ice cream producer",
+                    },
+                  ].map((row) => (
+                    <div
+                      key={row.k}
+                      className="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3"
+                    >
+                      <dt className="sm:col-span-4 font-semibold text-[#24235C]">
+                        {row.k}
+                      </dt>
+                      <dd className="sm:col-span-8 text-slate-600 m-0">{row.v}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* Values & Corporate Philosophy */}
-      <section style={{ padding: "4.5rem 1.5rem", backgroundColor: "#F8FAFC" }}>
-        <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
+      {/* Guiding Principles — Editorial Numbered Columns (Zero Emojis / Zero Boxes) */}
+      <section className="py-16 md:py-20 px-4 sm:px-6" style={{ backgroundColor: "#F0F4FA" }}>
+        <div className="max-w-7xl mx-auto">
           <Reveal direction="up">
-            <div style={{ textAlign: "center", marginBottom: "3rem" }}>
-              <div style={{
-                display: "inline-block",
-                backgroundColor: "#F0F4FA",
-                color: "#265CAA",
-                padding: "0.3rem 0.9rem",
-                borderRadius: "20px",
-                fontSize: "0.78rem",
-                fontWeight: 700,
-                marginBottom: "0.8rem",
-                border: "1px solid #E2E8F0"
-              }}>
-                OUR PRINCIPLES
-              </div>
-              <h2 style={{ fontFamily: "Lora, serif", fontWeight: 700, fontSize: "2.2rem", color: "#24235C", margin: "0 0 0.8rem 0" }}>
-                Corporate Values & Philosophy
+            <div className="mb-12 max-w-2xl">
+              <div className="eyebrow-label mb-3">Our Guiding Principles</div>
+              <h2
+                className="text-3xl sm:text-4xl font-bold text-[#24235C] m-0"
+                style={{ fontFamily: "Lora, Georgia, serif" }}
+              >
+                Values Forged Across Four Decades
               </h2>
-              <p style={{ fontSize: "1rem", color: "#64748B", maxWidth: "600px", margin: "0 auto" }}>
-                Guiding principles derived from our 40+ year operating history in the Middle East.
-              </p>
             </div>
           </Reveal>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: "2rem" }}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
               {
-                icon: "🥇",
+                num: "01",
                 title: "Quality & Purity",
-                desc: "Using pure cow's milk and genuine natural ingredients. Pioneer of authentic Malai Pista Kulfi and pure dairy paneer with no artificial fillers."
+                desc: "Using pure cow's milk and natural ingredients—from Malai Pista Kulfi (1978) to fresh paneer crafted with zero artificial binders.",
               },
               {
-                icon: "👨‍👩‍👧‍👦",
-                title: "Family & People Culture",
-                desc: "Pure Ice Cream considers its employees and trade partners as family, demonstrated by team members with over 20 to 41 years of service."
+                num: "02",
+                title: "People-First Culture",
+                desc: "Treating employees and partners as family, reflected in team members serving 22 to 43 years with Pure Ice Cream Co.",
               },
               {
-                icon: "🤝",
-                title: "Reliable Long-Term Partnerships",
-                desc: "Decades-long trade relationships with premier national distributors like INTERCOL (Bahrain, since 1970) and Al Seer (Oman, since 2010)."
+                num: "03",
+                title: "Enduring Partnerships",
+                desc: "Multi-decade distribution bonds including INTERCOL in Bahrain (since 1970) and Al Seer in Oman (since 2010).",
               },
               {
-                icon: "💡",
+                num: "04",
                 title: "Continuous Innovation",
-                desc: "First in the Gulf to introduce Ripple Push Ups, Cassata, low-calorie ice cream, packaged frozen paneer, and co-branded novelties."
-              }
+                desc: "First in the Gulf to introduce Push Up Ripple, Cassata, low-calorie ice cream, frozen paneer, and licensed novelties.",
+              },
             ].map((v, idx) => (
-              <Reveal key={v.title} direction="up" delay={idx * 80}>
-                <div
-                  className="card"
-                  style={{
-                    backgroundColor: "#FFFFFF",
-                    padding: "2rem",
-                    borderRadius: "12px",
-                    border: "1px solid #E2E8F0",
-                    height: "100%",
-                    display: "flex",
-                    flexDirection: "column",
-                    boxShadow: "0 4px 12px rgba(36, 35, 92, 0.03)"
-                  }}
-                >
-                  <div style={{ fontSize: "2rem", marginBottom: "0.8rem" }}>{v.icon}</div>
-                  <h3 style={{ fontFamily: "Lora, serif", fontWeight: 700, fontSize: "1.15rem", color: "#24235C", margin: "0 0 0.5rem 0" }}>
+              <Reveal key={v.title} direction="up" delay={idx * 70}>
+                <div className="pt-5 border-t-2 border-[#265CAA] h-full">
+                  <div
+                    className="text-xs font-bold text-[#265CAA] tracking-widest mb-2"
+                    style={{ fontFamily: "Poppins, sans-serif" }}
+                  >
+                    {v.num}
+                  </div>
+                  <h3
+                    className="text-xl font-bold text-[#24235C] mb-2.5 mt-0"
+                    style={{ fontFamily: "Lora, Georgia, serif" }}
+                  >
                     {v.title}
                   </h3>
-                  <p style={{ fontSize: "0.88rem", color: "#64748B", lineHeight: 1.7, margin: 0 }}>
+                  <p className="text-sm text-slate-600 leading-relaxed m-0">
                     {v.desc}
                   </p>
                 </div>
@@ -222,215 +179,89 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
         </div>
       </section>
 
-      {/* Verified Chronological Milestone Timeline (1977 - 2021) */}
-      <section style={{ padding: "4.5rem 1.5rem", backgroundColor: "#F0F4FA", borderTop: "1px solid #E2E8F0", borderBottom: "1px solid #E2E8F0" }}>
-        <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
-          <Reveal direction="up">
-            <div style={{ textAlign: "center", marginBottom: "3.5rem" }}>
-              <div style={{
-                display: "inline-block",
-                backgroundColor: "#FFFFFF",
-                color: "#265CAA",
-                padding: "0.3rem 0.9rem",
-                borderRadius: "20px",
-                fontSize: "0.78rem",
-                fontWeight: 700,
-                marginBottom: "0.8rem",
-                border: "1px solid #E2E8F0"
-              }}>
-                HISTORICAL TIMELINE
-              </div>
-              <h2 style={{ fontFamily: "Lora, serif", fontWeight: 700, fontSize: "2.3rem", color: "#24235C", margin: "0 0 0.8rem 0" }}>
-                Four Decades of Verified Milestones
-              </h2>
-              <p style={{ fontSize: "1rem", color: "#64748B" }}>
-                Chronological records of our continuous growth from 1977 to the present day.
-              </p>
-            </div>
-          </Reveal>
-
-          <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-            {MILESTONES.map((m, idx) => (
-              <Reveal key={m.year + m.title} direction="up" delay={Math.min((idx % 5) * 70, 300)}>
-                <div
-                  className="card"
-                  style={{
-                    backgroundColor: "#FFFFFF",
-                    border: "1px solid #E2E8F0",
-                    borderRadius: "10px",
-                    padding: "1.5rem 1.8rem",
-                    display: "grid",
-                    gridTemplateColumns: "110px 1fr",
-                    gap: "1.5rem",
-                    alignItems: "center",
-                    boxShadow: "0 2px 8px rgba(36, 35, 92, 0.03)"
-                  }}
-                >
-                  <div style={{
-                    backgroundColor: "#24235C",
-                    color: "#D4BC8A",
-                    fontFamily: "Lora, serif",
-                    fontWeight: 700,
-                    fontSize: "1.4rem",
-                    textAlign: "center",
-                    padding: "0.6rem 0.8rem",
-                    borderRadius: "8px",
-                    border: "1px solid rgba(212, 188, 138, 0.3)",
-                    letterSpacing: "0.04em"
-                  }}>
-                    {m.year}
-                  </div>
-                  <div>
-                    <h4 style={{ fontFamily: "Lora, serif", fontWeight: 700, fontSize: "1.15rem", color: "#24235C", margin: "0 0 0.3rem 0" }}>
-                      {m.title}
-                    </h4>
-                    <p style={{ fontSize: "0.9rem", color: "#64748B", lineHeight: 1.6, margin: 0 }}>
-                      {m.description}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
+      {/* Clean Editorial Directory to Sub-Pages */}
+      <section className="py-16 md:py-20 px-4 sm:px-6 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-10">
+            <div className="eyebrow-label mb-2">Continue Exploring</div>
+            <h2
+              className="text-2xl sm:text-3xl font-bold text-[#24235C] m-0"
+              style={{ fontFamily: "Lora, Georgia, serif" }}
+            >
+              Inside Kwality &amp; Pure Ice Cream Co.
+            </h2>
           </div>
-        </div>
-      </section>
 
-      {/* Corporate Exhibitions & Gallery (Gulf Food) */}
-      <section style={{ padding: "4.5rem 1.5rem", backgroundColor: "#F8FAFC" }}>
-        <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
-          <Reveal direction="up">
-            <div style={{ textAlign: "center", marginBottom: "3rem" }}>
-              <div style={{
-                display: "inline-block",
-                backgroundColor: "#F0F4FA",
-                color: "#265CAA",
-                padding: "0.3rem 0.9rem",
-                borderRadius: "20px",
-                fontSize: "0.78rem",
-                fontWeight: 700,
-                marginBottom: "0.8rem",
-                border: "1px solid #E2E8F0"
-              }}>
-                INDUSTRY PRESENCE
-              </div>
-              <h2 style={{ fontFamily: "Lora, serif", fontWeight: 700, fontSize: "2.2rem", color: "#24235C", margin: "0 0 0.8rem 0" }}>
-                Exhibitions & International Showcases
-              </h2>
-              <p style={{ fontSize: "1rem", color: "#64748B", maxWidth: "600px", margin: "0 auto" }}>
-                Highlights from our presence at premier international trade events including Gulfood Dubai.
-              </p>
-            </div>
-          </Reveal>
-
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.8rem" }}>
-            {GALLERY_ITEMS.map((item, idx) => (
-              <Reveal key={item.title} direction="up" delay={idx * 70}>
-                <div
-                  className="card"
-                  style={{
-                    backgroundColor: "#FFFFFF",
-                    borderRadius: "12px",
-                    overflow: "hidden",
-                    border: "1px solid #E2E8F0",
-                    boxShadow: "0 4px 12px rgba(36, 35, 92, 0.04)"
-                  }}
-                >
-                  <div style={{ height: "200px", backgroundColor: "#F0F4FA", overflow: "hidden" }}>
+          <div className="divide-y divide-slate-200 border-t border-b border-slate-200">
+            {[
+              {
+                tag: "Purpose & Strategy",
+                title: "Our Company",
+                desc: "Mission & Vision statements, core business verticals, and Graviss Group stewardship.",
+                route: "/about/our-company" as AppRoute,
+                img: "/assets/kwality/gallery/Gulf Foods-03.webp",
+              },
+              {
+                tag: "1961 – 1977 – Present",
+                title: "Story",
+                desc: "Interactive chronological timeline of 19 milestones and our international Gulfood exhibition archive.",
+                route: "/about/story" as AppRoute,
+                img: "/assets/kwality/gallery/Gulf Food 2018.webp",
+              },
+              {
+                tag: "Governance",
+                title: "Leadership",
+                desc: "Executive leadership and senior functional heads driving operations across the UAE, GCC, and UK.",
+                route: "/about/leadership" as AppRoute,
+                img: "/assets/kwality/leadership/vikram-seth.webp",
+              },
+            ].map((item) => (
+              <button
+                key={item.route}
+                onClick={() => onNavigate(item.route)}
+                className="w-full py-6 bg-transparent border-0 text-left cursor-pointer grid grid-cols-1 md:grid-cols-12 gap-5 items-center group"
+              >
+                <div className="md:col-span-3">
+                  <div className="editorial-img-frame h-36 md:h-28">
                     <img
                       src={item.img}
+                      srcSet={getResponsiveSrcSet(item.img)}
+                      sizes="(max-width: 768px) 100vw, 25vw"
                       alt={item.title}
-                      className="card-img-zoom"
-                      style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                      width={item.title === "Leadership" ? 480 : 1440}
+                      height={item.title === "Leadership" ? 480 : 1080}
+                      loading="lazy"
+                      decoding="async"
+                      className={
+                        item.title === "Leadership" ? "object-top" : "object-center"
+                      }
                     />
                   </div>
-                  <div style={{ padding: "1.2rem" }}>
-                    <div style={{ fontSize: "0.75rem", color: "#265CAA", fontWeight: 700, letterSpacing: "0.04em" }}>
-                      {item.year}
-                    </div>
-                    <div style={{ fontFamily: "Lora, serif", fontWeight: 700, fontSize: "1rem", color: "#24235C", marginTop: "2px" }}>
-                      {item.title}
-                    </div>
-                  </div>
                 </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Dedicated Team & Loyalty Endorsement */}
-      <section style={{ padding: "4.5rem 1.5rem", backgroundColor: "#F0F4FA", borderTop: "1px solid #E2E8F0" }}>
-        <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
-          <Reveal direction="up">
-            <div style={{ textAlign: "center", marginBottom: "2.8rem" }}>
-              <div style={{
-                display: "inline-block",
-                backgroundColor: "#FFFFFF",
-                color: "#265CAA",
-                padding: "0.3rem 0.9rem",
-                borderRadius: "20px",
-                fontSize: "0.78rem",
-                fontWeight: 700,
-                marginBottom: "0.8rem",
-                border: "1px solid #E2E8F0"
-              }}>
-                COMPANY CULTURE
-              </div>
-              <h3 style={{ fontFamily: "Lora, serif", fontWeight: 700, fontSize: "2rem", color: "#24235C", margin: "0 0 0.5rem 0" }}>
-                Voices from Our Leadership & Team
-              </h3>
-              <p style={{ fontSize: "0.95rem", color: "#64748B" }}>
-                Reflecting decades of loyalty, pride and employee-first culture at Pure Ice Cream Co. L.L.C.
-              </p>
-            </div>
-          </Reveal>
-
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "2rem" }}>
-            {TESTIMONIALS.slice(2, 5).map((t, idx) => (
-              <Reveal key={t.name} direction="up" delay={idx * 100}>
-                <div
-                  className="card"
-                  style={{
-                    backgroundColor: "#FFFFFF",
-                    padding: "2rem",
-                    borderRadius: "12px",
-                    border: "1px solid #E2E8F0",
-                    height: "100%",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between"
-                  }}
-                >
-                  <p style={{ fontSize: "0.9rem", color: "#64748B", fontStyle: "italic", lineHeight: 1.75, marginBottom: "1.5rem" }}>
-                    "{t.quote}"
+                <div className="md:col-span-7">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#265CAA] mb-1">
+                    {item.tag}
+                  </div>
+                  <div
+                    className="text-2xl font-bold text-[#24235C] group-hover:text-[#265CAA] transition-colors mb-1"
+                    style={{ fontFamily: "Lora, Georgia, serif" }}
+                  >
+                    {item.title}
+                  </div>
+                  <p className="text-sm text-slate-600 m-0 leading-relaxed">
+                    {item.desc}
                   </p>
-                  <div style={{ borderTop: "1px solid #F0F4FA", paddingTop: "1rem" }}>
-                    <div style={{ fontWeight: 700, color: "#24235C", fontSize: "0.98rem" }}>{t.name}</div>
-                    <div style={{ fontSize: "0.8rem", color: "#265CAA", fontWeight: 600 }}>{t.role}</div>
-                  </div>
                 </div>
-              </Reveal>
+                <div className="md:col-span-2 flex md:justify-end">
+                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#265CAA] group-hover:gap-3 transition-all">
+                    <span>Open</span>
+                    <ArrowRightIcon size={15} />
+                  </span>
+                </div>
+              </button>
             ))}
           </div>
         </div>
-      </section>
-
-      {/* Call to Action */}
-      <section style={{ backgroundColor: "#24235C", color: "#FFFFFF", padding: "4rem 1.5rem", textAlign: "center" }}>
-        <Reveal direction="fade">
-          <div style={{ maxWidth: "700px", margin: "0 auto" }}>
-            <h2 style={{ fontFamily: "Lora, serif", fontWeight: 700, fontSize: "2.1rem", color: "#FFFFFF", marginBottom: "1rem" }}>
-              Explore Our Comprehensive Product Lines
-            </h2>
-            <p style={{ fontSize: "0.98rem", color: "#CBD5E1", marginBottom: "2rem", lineHeight: 1.75 }}>
-              Discover our complete range of Retail Ice Cream, 4L Bulk Packs, HoReCa foodservice tubs, and authentic dairy foods.
-            </p>
-            <button className="btn-primary" onClick={() => handleNav("products")} style={{ padding: "0.8rem 2.2rem", border: "1px solid #D4BC8A" }}>
-              <span>View Product Catalog</span>
-              <span className="btn-arrow">→</span>
-            </button>
-          </div>
-        </Reveal>
       </section>
     </div>
   );

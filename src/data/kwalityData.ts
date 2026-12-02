@@ -200,6 +200,17 @@ export const PRODUCTS: ProductItem[] = [
     features: ["Roasted peanut bits", "Sweet & salty balance", "Gourmet profile"],
     image: "/assets/kwality/retail/Salted Peanut Cup_new.webp"
   },
+  {
+    id: "cotton-candy-cup",
+    name: "Cotton Candy Cup",
+    category: "retail",
+    subCategory: "Take Home & Cups",
+    tagline: "Colorful Nostalgic Cream Cup",
+    description: "Sweet, creamy cotton candy ice cream packed in a convenient individual cup for retail and family enjoyment.",
+    packSize: "Individual Cup",
+    features: ["Playful cotton candy flavor", "Creamy dairy base", "Convenient cup format"],
+    image: "/assets/kwality/retail/Cotton Candy Cup_new.webp"
+  },
 
   // --- Bulk Pack: 4 Litre Catering & Institutional ---
   {
@@ -289,6 +300,17 @@ export const PRODUCTS: ProductItem[] = [
     packSize: "4 Litre Tub",
     features: ["Candied fruit inclusions", "Festive traditional favorite", "Generous catering yield"],
     image: "/assets/kwality/bulkpack/Fruit Salad 4Ltr.webp"
+  },
+  {
+    id: "strawberry-bulk",
+    name: "Strawberry 4Ltr",
+    category: "bulkpack",
+    subCategory: "Catering & Banquets",
+    tagline: "Classic Luscious Strawberry Catering Tub",
+    description: "Velvety strawberry ice cream crafted for hotel dessert counters, banquets, and family catering service.",
+    packSize: "4 Litre Tub",
+    features: ["Bright natural berry profile", "Smooth catering scoopability", "Airtight 4L institutional tub"],
+    image: "/assets/kwality/bulkpack/Strawberry 4Ltr.webp"
   },
 
   // --- HoReCa (Foodservice & Gourmet Parlor Tubs) ---
@@ -380,51 +402,128 @@ export const PRODUCTS: ProductItem[] = [
     features: ["3 distinct chocolate profiles", "Belgian cocoa notes", "Chef's specialty"],
     image: "/assets/kwality/horeca/triple chocolate.webp"
   },
+  {
+    id: "horeca-classic-vanilla",
+    name: "Classic Vanilla Bean",
+    category: "horeca",
+    subCategory: "Gourmet Parlor Range",
+    tagline: "Silky Foodservice Vanilla Base",
+    description: "Rich, creamy vanilla ice cream formulated for scoop parlors, plated desserts, and signature sundaes.",
+    packSize: "Foodservice Tub",
+    features: ["High overrun stability", "Essential chef pairing base", "Pure dairy creaminess"],
+    image: "/assets/kwality/horeca/vanilla.webp"
+  },
+  {
+    id: "horeca-classic-chocolate",
+    name: "Rich Cocoa Chocolate",
+    category: "horeca",
+    subCategory: "Gourmet Parlor Range",
+    tagline: "Deep Cocoa Parlor Favorite",
+    description: "Velvety chocolate parlor tub crafted for fine dining menus, milkshakes, and gourmet scoop displays.",
+    packSize: "Foodservice Tub",
+    features: ["Rich cocoa depth", "Clean scoop release", "Hospitality standard"],
+    image: "/assets/kwality/horeca/chocolate.webp"
+  },
+  {
+    id: "horeca-cookies-cream",
+    name: "Cookies N' Cream Parlor",
+    category: "horeca",
+    subCategory: "Gourmet Parlor Range",
+    tagline: "Crushed Cocoa Cookies in Sweet Cream",
+    description: "Sweet cream ice cream folded with generous dark cookie crumbles for specialty scoop counters.",
+    packSize: "Foodservice Tub",
+    features: ["Crunchy cookie inclusions", "High parlor demand", "Consistent scoop distribution"],
+    image: "/assets/kwality/horeca/cookies n cream.webp"
+  },
+  {
+    id: "horeca-classic-strawberry",
+    name: "Classic Strawberry Parlor",
+    category: "horeca",
+    subCategory: "Gourmet Parlor Range",
+    tagline: "Vibrant Berry Cream Tub",
+    description: "Smooth dairy strawberry ice cream tailored for foodservice dessert bars and parlor showcases.",
+    packSize: "Foodservice Tub",
+    features: ["Fruity cream finish", "Vibrant parlor presentation", "Consistent scoop texture"],
+    image: "/assets/kwality/horeca/strawberry.webp"
+  },
 
   // --- Food Products: Paneer, Veg, Rice & Beverages ---
   {
     id: "kwality-fresh-paneer",
-    name: "Kwality Fresh & Malai Paneer",
+    name: "Kwality Malai Paneer (Fresh & Frozen)",
     category: "food",
     subCategory: "Dairy Foods",
     tagline: "First in UAE to Launch Paneer in 1998",
-    description: "Pioneering the paneer segment in the UAE since 1998. Made from pure cow's milk with no artificial binders. Available in Fresh, Malai, Arabic, and IQF Frozen formats, as well as pre-marinated BBQ varieties.",
-    packSize: "200g, 500g, 1kg & Foodservice 5kg",
-    features: ["1st paneer brand in UAE (1998)", "Pure cow's milk, super soft texture", "Available in Fresh, Frozen & BBQ Marinated", "High natural dairy protein"],
-    image: "/assets/kwality/company/Kwality Logo - White English-01.webp"
+    description: "Pioneering packaged paneer in the UAE since 1998. Crafted from pure cow's milk with no artificial binders, available in Fresh Malai Paneer (200g) and Frozen Malai Paneer (200g & 1kg).",
+    packSize: "200g & 1kg",
+    features: ["1st paneer brand in UAE (1998)", "Pure cow's milk, super soft texture", "Available in Fresh & Frozen formats", "100% Vegetarian"],
+    image: "/assets/kwality/recovered/foods/frozen-malai-paneer.webp"
+  },
+  {
+    id: "kwality-paneer-tikka",
+    name: "Kwality Paneer Tikka & Fried Paneer",
+    category: "food",
+    subCategory: "Dairy Foods",
+    tagline: "Ready-to-Cook & Pre-Marinated Varieties",
+    description: "Pre-seasoned BBQ Paneer Tikka and golden Fried Malai Paneer prepared for effortless home entertaining and foodservice appetizers.",
+    packSize: "200g Pack",
+    features: ["Pre-marinated BBQ spice blend", "Ready to grill or cook", "Soft Malai Paneer core"],
+    image: "/assets/kwality/recovered/foods/paneer-tikka.webp"
   },
   {
     id: "kwality-frozen-vegetables",
-    name: "Kwality IQF Frozen Vegetables",
+    name: "Kwality IQF Mixed Vegetables",
     category: "food",
     subCategory: "Frozen Foods",
-    tagline: "Farm Freshness Locked In (Pure Canadian Foods)",
-    description: "Launched in 2011 under our Pure Canadian Foods extension. Premium Individually Quick Frozen (IQF) green peas, sweet corn, mixed vegetables, and savory finger foods.",
-    packSize: "400g, 900g & 2.5kg Catering Packs",
-    features: ["IQF flash-freezing technology", "No preservatives added", "Consistent year-round sweetness & nutrition"],
-    image: "/assets/kwality/company/Kwality Logo - White English-01.webp"
+    tagline: "Farm Freshness Locked In — Ready to Cook",
+    description: "Individually Quick Frozen (IQF) mixed vegetables combining tender green peas, sweet corn, carrots, and green beans with no preservatives.",
+    packSize: "400g & 900g",
+    features: ["IQF flash-freezing technology", "Ready to cook", "No preservatives added"],
+    image: "/assets/kwality/recovered/foods/mixed-vegetables.webp"
+  },
+  {
+    id: "kwality-green-peas-corn",
+    name: "Kwality IQF Green Peas & Sweet Corn",
+    category: "food",
+    subCategory: "Frozen Foods",
+    tagline: "Picked at Peak Harvest Sweetness",
+    description: "Tender IQF Green Peas and golden Sweet Corn selected under our frozen vegetables range for consistent year-round kitchen quality.",
+    packSize: "400g & Catering Packs",
+    features: ["Naturally sweet tender kernels & peas", "Flash-frozen freshness", "Zero artificial additives"],
+    image: "/assets/kwality/recovered/foods/green-peas.webp"
   },
   {
     id: "kwality-basmati-rice",
-    name: "Kwality Premium Basmati Rice",
+    name: "Kwality Finest Selection Basmati Rice",
     category: "food",
     subCategory: "Staples & Grains",
     tagline: "Aged Long-Grain Heritage Rice",
-    description: "Launched in 2015 to serve the global Indian diaspora. Naturally aged, aromatic, extra-long grain basmati rice with non-sticky fluffiness upon cooking.",
-    packSize: "1kg, 5kg & 10kg Bags",
-    features: ["Aged for optimal elongation", "Exotic natural aroma", "Fluffy non-sticky grains"],
-    image: "/assets/kwality/company/Kwality Logo - White English-01.webp"
+    description: "Launched in 2015 to serve UAE & GCC households and caterers. Naturally aromatic, aged extra-long grain basmati rice available in 1kg, 2kg, 5kg, 20kg, and 38kg formats.",
+    packSize: "1kg, 2kg, 5kg, 20kg & 38kg",
+    features: ["Naturally aromatic long grain", "Aged for optimal elongation", "Retail & catering sacks available"],
+    image: "/assets/kwality/recovered/foods/basmati-rice-2kg.webp"
   },
   {
-    id: "kwality-beverages",
-    name: "Indian Dairy Beverages & Juices",
+    id: "kwality-badam-saffron-drinks",
+    name: "Badam & Saffron Dairy Beverages",
     category: "food",
     subCategory: "Beverages",
-    tagline: "Traditional Badam Milk, Lassi & Fresh Juices",
-    description: "Introduced in 2018 in UAE and expanding to the UK. Authentic spiced dairy drinks, badam milk, lassi, and natural mango juices.",
-    packSize: "Bottles & Tetra Packs",
-    features: ["Traditional Indian dairy recipes", "Real saffron, almond & mango notes", "Distributed in UAE and exported to UK"],
-    image: "/assets/kwality/company/Kwality Logo - White English-01.webp"
+    tagline: "Pure Cow's Milk With Almond Pieces & Saffron",
+    description: "Launched in 2018 in the UAE. Delicious & healthy traditional Indian Badam Drink with real almond pieces and Saffron Drink in 200ml cans.",
+    packSize: "200ml Can",
+    features: ["Made with pure cow's milk", "Real almond pieces & saffron notes", "Ready-to-drink chilled refreshment"],
+    image: "/assets/kwality/recovered/foods/badam-drink-can.webp"
+  },
+  {
+    id: "kwality-mango-juice",
+    name: "Kwality Fruit Beverages & Juices",
+    category: "food",
+    subCategory: "Beverages",
+    tagline: "Refreshing Tropical Mango & Fruit Drinks",
+    description: "Expanded in 2021 across UAE retail outlets, offering refreshing mango and fruit juice beverages crafted for regional tastes.",
+    packSize: "Bottles & Cans",
+    features: ["Tropical ripe mango profile", "Convenient grab-and-go format", "UAE retail availability"],
+    image: "/assets/kwality/recovered/foods/mango-juice.webp"
   },
 
   // --- Private Label & Contract Manufacturing ---
@@ -488,16 +587,45 @@ export const TESTIMONIALS: Testimonial[] = [
     company: "UAE",
     quote: "As a customer and food stylist, I really appreciate the authentic quality of Kwality products. The paneer is remarkably soft and fresh, rarely found in the UAE, and their heritage ice cream is a staple for our family celebrations.",
     image: "/assets/kwality/retail/ritu.webp"
+  },
+  {
+    name: "Akanksha Baswant",
+    role: "Food Blogger & Influencer",
+    company: "UAE",
+    quote: "We as a family always struggled to make a perfect BBQ for our vegetarian friends. I would personally vouch for the taste and quality of the pre-marinated paneer. It was perfectly seasoned and we look forward to more collaborations.",
+    image: "/assets/kwality/retail/akanksha.webp"
+  },
+  {
+    name: "Raju P Joy",
+    role: "Logistics Manager (31 Years with PIC)",
+    company: "Pure Ice Cream Co. L.L.C., Sharjah",
+    quote: "With utmost pride I would like to state that PIC is my home. I joined in 1989 as a completely raw and untrained entry-level Computer Operator and immeasurable training and guidance has moulded me to the current position of Logistics Manager.",
+    image: "/assets/kwality/retail/Raju.webp"
   }
 ];
 
 export const GALLERY_ITEMS = [
-  { title: "Gulf Food Exhibition 2020", year: "2020", img: "/assets/kwality/gallery/Gulf Food 2020.webp" },
-  { title: "Gulf Food Exhibition 2019", year: "2019", img: "/assets/kwality/gallery/Gulf Food 2019.webp" },
-  { title: "Gulf Food Exhibition 2018", year: "2018", img: "/assets/kwality/gallery/Gulf Food 2018.webp" },
-  { title: "Gulf Food Exhibition 2017", year: "2017", img: "/assets/kwality/gallery/Gulf Food 2017.webp" },
-  { title: "Gulf Food International Showcase", year: "2016", img: "/assets/kwality/gallery/Gulf Food 2016.webp" },
-  { title: "Pure Ice Cream Corporate Milestone", year: "Corporate", img: "/assets/kwality/gallery/Events-01.webp" },
-  { title: "Kwality Trade Partner Gala", year: "Corporate", img: "/assets/kwality/gallery/Events-02.webp" },
-  { title: "Annual Operations Meet", year: "Sharjah Hub", img: "/assets/kwality/gallery/Events-04.webp" }
+  { title: "Gulf Food Exhibition 2020", year: "2020", category: "Gulfood", img: "/assets/kwality/gallery/Gulf Food 2020.webp" },
+  { title: "Gulf Food Exhibition 2019", year: "2019", category: "Gulfood", img: "/assets/kwality/gallery/Gulf Food 2019.webp" },
+  { title: "Gulf Food Exhibition 2018", year: "2018", category: "Gulfood", img: "/assets/kwality/gallery/Gulf Food 2018.webp" },
+  { title: "Gulf Food Exhibition 2017", year: "2017", category: "Gulfood", img: "/assets/kwality/gallery/Gulf Food 2017.webp" },
+  { title: "Gulf Food International Showcase", year: "2016", category: "Gulfood", img: "/assets/kwality/gallery/Gulf Food 2016.webp" },
+  { title: "Gulf Food Dubai Showcase", year: "2015", category: "Gulfood", img: "/assets/kwality/gallery/Gulf Food 2015.webp" },
+  { title: "Gulf Food Archive Exhibition", year: "2013", category: "Gulfood", img: "/assets/kwality/gallery/Gulf Food 2013.webp" },
+  { title: "Gulfood Trade Pavilion", year: "Exhibition", category: "Gulfood", img: "/assets/kwality/gallery/Gulf Foods-02.webp" },
+  { title: "Gulfood Buyer Engagement", year: "Exhibition", category: "Gulfood", img: "/assets/kwality/gallery/Gulf Foods-03.webp" },
+  { title: "Pure Ice Cream Outdoor Tasting", year: "Community", category: "Events", img: "/assets/kwality/gallery/Events-01.webp" },
+  { title: "Kwality Lawn Activation & Tasting", year: "Activation", category: "Events", img: "/assets/kwality/gallery/Events-02.webp" },
+  { title: "Consumer Sampling & Partner Outreach", year: "Activation", category: "Events", img: "/assets/kwality/gallery/Events-04.webp" },
+  { title: "Waterfront Consumer Activation", year: "Activation", category: "Events", img: "/assets/kwality/gallery/Events-05.webp" },
+  { title: "Campus & Youth Choco Bites Launch", year: "Community", category: "Events", img: "/assets/kwality/gallery/Events-06.webp" },
+  { title: "Heritage Cultural Pavilion", year: "Activation", category: "Events", img: "/assets/kwality/gallery/Events-07.webp" },
+  { title: "Festive Youth Tasting Moment", year: "Community", category: "Events", img: "/assets/kwality/gallery/Events-08.webp" },
+  { title: "Comic-Themed Bar Activation", year: "Activation", category: "Events", img: "/assets/kwality/gallery/Events-09.webp" },
+  { title: "Indoor Tasting & Sampling Lounge", year: "Activation", category: "Events", img: "/assets/kwality/gallery/Events-11.webp" },
+  { title: "Corporate Sports & Cricket Team", year: "Team Culture", category: "Events", img: "/assets/kwality/gallery/Events-12.webp" },
+  { title: "Employee Sports & Wellness Event", year: "Team Culture", category: "Events", img: "/assets/kwality/gallery/Events-13.webp" },
+  { title: "Community Sports Festival Showcase", year: "Activation", category: "Events", img: "/assets/kwality/gallery/Events-14.webp" },
+  { title: "Cold-Chain Fleet & Community Roadshow", year: "Operations", category: "Events", img: "/assets/kwality/gallery/Events-17.webp" },
+  { title: "Cold-Chain Logistics Fleet Briefing", year: "Sharjah Depot", category: "Events", img: "/assets/kwality/recovered/training/training-05.webp" }
 ];
